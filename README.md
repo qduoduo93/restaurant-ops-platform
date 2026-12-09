@@ -48,7 +48,8 @@ scripts/
 **当 skill 用**（WorkBuddy / Claude 等支持 skill 的环境）：
 
 ```bash
-git clone <this-repo> ~/.workbuddy/skills/restaurant-ops-platform
+git clone https://github.com/qduoduo93/restaurant-ops-platform.git \
+    ~/.workbuddy/skills/restaurant-ops-platform
 ```
 
 之后问「取成率怎么算」「整改闭环怎么设计」「多门店数据怎么统一口径」就会命中。
