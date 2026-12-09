@@ -16,6 +16,20 @@
 | 巡店拍了照，改没改没人追 | 整改工单状态机 + 逾期标记 + 自动验收提醒 |
 | 分析页一堆 0 和空态 | 空态写原因、样本不足不给结论，不造数 |
 
+## 一句话安装（WorkBuddy / 支持 skill 的 Agent）
+
+把下面这句直接发给 Agent：
+
+> 帮我安装这个技能：https://github.com/qduoduo93/restaurant-ops-platform
+
+它会自动把仓库放到 `~/.workbuddy/skills/restaurant-ops-platform`。也可以自己跑：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/qduoduo93/restaurant-ops-platform/main/install.sh | bash
+```
+
+装完新开一个会话，问「取成率怎么算」验证是否命中；没命中就重启一次 WorkBuddy 刷新技能列表。
+
 ## 里面有什么
 
 ```
@@ -45,14 +59,8 @@ scripts/
 
 **当文档读**：从 `references/02-scenarios.md` 看业务场景，再看 `03-metrics.md` 对口径。
 
-**当 skill 用**（WorkBuddy / Claude 等支持 skill 的环境）：
-
-```bash
-git clone https://github.com/qduoduo93/restaurant-ops-platform.git \
-    ~/.workbuddy/skills/restaurant-ops-platform
-```
-
-之后问「取成率怎么算」「整改闭环怎么设计」「多门店数据怎么统一口径」就会命中。
+**当 skill 用**：按上面「一句话安装」装好后，问「取成率怎么算」「整改闭环怎么设计」
+「多门店数据怎么统一口径」就会命中。
 
 **当项目蓝图用**：按 `05-delivery.md` 的五阶段推进，每阶段对照验收项。
 
