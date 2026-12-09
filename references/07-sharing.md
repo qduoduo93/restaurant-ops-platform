@@ -48,14 +48,16 @@
 ## 5. 分享前必做
 
 ```bash
-bash scripts/export_share.sh <输出目录>
+bash scripts/check_sensitive.sh <要分享的目录>
 ```
 
-脚本会：
+脚本会扫描 IP、手机号、企业微信/钉钉 webhook、webhook key、常见密钥前缀、数据库连接串、JWT、邮箱，并提示疑似大额数字；命中即返回非 0，不生成发布包。
 
-1. 复制本 skill，但**排除 `internal/`**；
-2. 扫描敏感模式（品牌名、门店名、IP、域名、webhook key、手机号、金额特征）；
-3. 扫描命中即报错退出，不生成包。
+项目私有词表（品牌名、门店名、供应商名）**不写进脚本**，用外置词表传入，避免词表本身泄露：
+
+```bash
+bash scripts/check_sensitive.sh . --extra my-private-words.txt
+```
 
 人工复核三项：
 
@@ -79,8 +81,8 @@ bash scripts/export_share.sh <输出目录>
 
 | 层级 | 内容 | 谁可以给 |
 |---|---|---|
-| L0 内部 | 全部，含 `internal/` 与生产数据 | 仅项目所有者 |
-| L1 合作方 | 本 skill（不含 internal），可看演示环境 | 所有者书面同意 |
+| L0 内部 | 全部，含私有附录与生产数据 | 仅项目所有者 |
+| L1 合作方 | 本 skill（不含私有附录），可看演示环境 | 所有者书面同意 |
 | L2 公开 | 本 skill 的 references + 模板代码 | 所有者决定开源时 |
 
 **默认是 L0。** 任何降级都需要所有者明确说一次「可以」，不能默认推断。
