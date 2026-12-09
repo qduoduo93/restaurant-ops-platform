@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>页面标题 · 经营中台</title>
+<link rel="stylesheet" href="/app.css?v=__VER__">
+<link rel="stylesheet" href="/nav.css?v=__VER__">
+<!-- 后台页：/vendor/cloud-sdk.js → core.js → nav.js，顺序不能换 -->
+</head>
+<body>
+<header id="mainTopbar" class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">店</span>经营中台</a>
+  <div class="topbar-right" id="topbarRight"></div>
+</header>
+
+<nav id="appNav" data-active="__KEY__"></nav>
+
+<main class="page">
+  <div class="page-head">
+    <h1 class="page-title">页面标题</h1>
+    <p class="page-sub">一句话说明这页回答什么问题</p>
+  </div>
+
+  <!-- KPI 区：每张卡只放一个指标，口径写脚注 -->
+  <section class="kpi-row" id="kpiRow"></section>
+
+  <!-- 列表区：只重绘这个容器，不要重绘整页 -->
+  <section class="card">
+    <div class="card-head">
+      <h2>明细</h2>
+      <div class="card-tools">
+        <input id="kw" class="input" placeholder="搜索" autocomplete="off">
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="table" id="dataTable">
+        <thead><tr><th>日期</th><th>项目</th><th class="num">数值</th></tr></thead>
+        <tbody id="dataBody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyState" hidden>暂无数据（原因写在这里，不要造数）</div>
+  </section>
+</main>
+
+<footer class="foot">口径说明：__METRIC_NOTE__</footer>
+
+<script src="/vendor/cloud-sdk.js"></script>
+<script src="/core.js?v=__VER__"></script>
+<script src="/nav.js?v=__VER__"></script>
+<script>
+/* 约定：
+   1) core.js 只提供 num / fmtNum / escapeHtml，没有 $ —— 本页自声明。
+   2) 搜索词存状态，只重绘 #dataBody，不重绘 #kw。
+   3) 失败必须 toast 中文提示，不抛英文原文。 */
+var $ = function (id) { return document.getElementById(id) }
+var STATE = { rows: [], kw: '' }
+
+async function boot () {
+  try {
+    if (typeof sessionState === 'function') await sessionState()
+    await loadData()
+  } catch (e) {
+    toast(friendlyError(e))
+  }
+}
+
+async function loadData () {
+  STATE.rows = await api.get('/api/example') || []
+  renderBody()
+}
+
+function renderBody () {
+  var kw = STATE.kw.trim()
+  var rows = kw ? STATE.rows.filter(function (r) { return (r.name || '').indexOf(kw) >= 0 }) : STATE.rows
+  $('emptyState').hidden = rows.length > 0
+  $('dataBody').innerHTML = rows.map(function (r) {
+    return '<tr><td>' + escapeHtml(r.date || '') + '</td>' +
+           '<td>' + escapeHtml(r.name || '') + '</td>' +
+           '<td class="num">' + fmtNum(r.value) + '</td></tr>'
+  }).join('')
+}
+
+$('kw').addEventListener('input', function (e) { STATE.kw = e.target.value; renderBody() })
+document.addEventListener('DOMContentLoaded', boot)
+</script>
+</body>
+</html>
