@@ -1,5 +1,9 @@
 ---
 name: restaurant-ops-platform
+display_name: 餐饮门店经营数字化中台
+display_name_en: Restaurant Ops Data Platform
+description_zh: 连锁餐饮门店经营中台的搭建方法：取成核算、营业填报、进销存、巡店整改、知识库问答的模块设计，40+ 条指标口径字典、数据模型、24 天交付节奏与 30 条工程踩坑。只分享功能与方法，不含任何门店数据。
+description_en: A methodology and template pack for building a restaurant chain operations data platform - module design, 40+ metric definitions, data model, 24-day delivery plan and 30 engineering pitfalls. Methods only, no business data.
 description: |
   餐饮连锁「门店经营数字化中台」的搭建方法与实践包：从取成核算、营业填报、进销存、巡店整改到知识库问答，
   给出可复用的模块地图、指标口径字典、数据模型、24 天交付节奏与工程踩坑清单。
@@ -8,7 +12,7 @@ description: |
   「参考我们这套系统给另一个品牌做一套」「评估这套系统值不值得复制」。
   适用对象：连锁餐饮品牌运营负责人、督导体系、财务 BP、以及承接此类项目的工程同学。
 agent_created: true
-version: 1.0.0
+version: 1.0.2
 ---
 
 # 餐饮门店经营数字化中台 · 搭建方法包
